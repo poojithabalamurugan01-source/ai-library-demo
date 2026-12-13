@@ -119,6 +119,16 @@ def seed(db: Session) -> None:
     db.commit()
 
 
+def reset(db: Session) -> None:
+    """Puts the demo back to its starting state, on whichever database the
+    session is connected to."""
+    bind = db.get_bind()
+    db.close()
+    Base.metadata.drop_all(bind)
+    Base.metadata.create_all(bind)
+    seed(db)
+
+
 def wait_for_database(attempts: int = 8, pause_seconds: float = 15) -> None:
     """Azure SQL's free tier pauses when idle and takes about a minute to
     wake, refusing connections meanwhile. Keep trying before giving up."""

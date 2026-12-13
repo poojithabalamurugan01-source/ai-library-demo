@@ -12,8 +12,24 @@ from app.auth import can_review, current_user, reviewer
 from app.config import settings
 from app.db import get_db
 from app.models import Item, Request, User
-from app.schemas import DecisionIn, DraftIn, DraftOut, ItemDetail, ItemList, ItemType, Me, PlatformAccess, PublishOptions, RequestQueue, ReviewIn, UseResult
-from app.seed import init_db
+from app.schemas import (
+    DecisionIn,
+    DraftIn,
+    DraftOut,
+    ItemDetail,
+    ItemIn,
+    ItemList,
+    ItemType,
+    Me,
+    MyListing,
+    PlatformAccess,
+    PublishOptions,
+    RequestQueue,
+    ResetResult,
+    ReviewIn,
+    UseResult,
+)
+from app.seed import init_db, reset
 
 ROLE_LABELS = {"user": "Library User", "curator": "Curator", "owner": "AI Library Owner"}
 
@@ -79,6 +95,35 @@ def draft_item(body: DraftIn, user: User = Depends(current_user), db: Session = 
     """Drafts a card from pasted instructions and lists similar items already
     in the library. Saves nothing: the owner corrects the draft, then submits."""
     return publishing.draft(db, user, body.platform, body.type, body.open_url, body.instructions, body.connectors)
+
+
+@app.post("/api/items", response_model=MyListing, status_code=201)
+def create_item(body: ItemIn, user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    """Saves a card as "submitted" and adds it to the curator's review queue."""
+    return publishing.create(db, user, body)
+
+
+@app.get("/api/my/items", response_model=list[MyListing])
+def get_my_items(user: User = Depends(current_user), db: Session = Depends(get_db)) -> list[dict]:
+    """The caller's own cards, whatever their status."""
+    return publishing.my_items(db, user)
+
+
+@app.post("/api/items/{item_id}/verify", response_model=MyListing)
+def verify_item(item_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    """The owner confirms a published card is still accurate. Resets its re-check date."""
+    return publishing.verify(db, user, item_id)
+
+
+@app.post("/api/demo/reset", response_model=ResetResult)
+def reset_demo(user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    """Puts the made-up demo data back to its starting state. Exists only in
+    demo mode (current_user refuses everyone otherwise) and only for the
+    AI Library Owner."""
+    if user.role != "owner":
+        raise HTTPException(status_code=403, detail="Only the AI Library Owner can reset the demo")
+    reset(db)
+    return {"status": "reset", "items": db.scalar(select(func.count()).select_from(Item))}
 
 
 @app.get("/api/items", response_model=ItemList)

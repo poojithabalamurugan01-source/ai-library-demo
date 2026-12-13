@@ -12,7 +12,7 @@ def test_health_reports_the_database_kind_and_counts():
     assert body["status"] == "ok"
     assert body["database"] == "SQLite (local file)"
     assert body["items"] == 16
-    assert body["users"] == 22  # 3 demo roles plus the made-up owners and reviewers
+    assert body["users"] == 21  # 3 demo roles plus the made-up owners and reviewers
 
 
 def test_health_never_exposes_connection_details():

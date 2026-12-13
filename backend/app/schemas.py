@@ -1,6 +1,6 @@
 """Pydantic models for what the API returns."""
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
@@ -178,3 +178,42 @@ class DraftOut(BaseModel):
     draft: CardDraft
     drafted_by: Literal["model", "rules"]  # which path wrote it, so the screen can say
     similar: list[ItemSummary]  # at most 3, from any platform
+
+
+Line = Annotated[str, Field(max_length=200)]
+DataSensitivity = Literal["internal", "confidential", "client"]
+
+
+class ItemIn(BaseModel):
+    """A card as its owner submits it. Everything else (owner, status,
+    dates, counts) is set by the back end."""
+
+    platform: str
+    type: ItemType
+    open_url: str = Field(default="", max_length=2000)
+    name: str = Field(min_length=3, max_length=200)
+    description: str = Field(min_length=10, max_length=2000)
+    department: str = Field(min_length=2, max_length=100)
+    data_sensitivity: DataSensitivity  # always chosen by a person, never drafted
+    good_for: list[Line] = Field(default=[], max_length=8)
+    how_to: list[Line] = Field(default=[], max_length=8)
+    search_tags: list[Line] = Field(default=[], max_length=10)
+    instructions: str = Field(min_length=20, max_length=8000)
+    connectors: str = Field(default="", max_length=1000)
+
+
+class MyListing(BaseModel):
+    id: str
+    name: str
+    platform_label: str
+    type_label: str
+    status: Literal["draft", "submitted", "approved", "sent_back"]
+    status_label: str
+    curator_note: str  # why it was sent back; empty otherwise
+    last_verified: str
+    needs_recheck: bool
+
+
+class ResetResult(BaseModel):
+    status: str
+    items: int
