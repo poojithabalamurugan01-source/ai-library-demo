@@ -156,3 +156,25 @@ class PublishOptions(BaseModel):
     types: list[Choice]
     departments: list[Choice]
     data_sensitivities: list[Choice]
+
+
+class DraftIn(BaseModel):
+    platform: str
+    type: ItemType
+    open_url: str = Field(default="", max_length=2000)
+    instructions: str = Field(min_length=20, max_length=8000)
+    connectors: str = Field(default="", max_length=1000)
+
+
+class CardDraft(BaseModel):
+    name: str
+    description: str
+    good_for: list[str]
+    how_to: list[str]
+    search_tags: list[str]
+
+
+class DraftOut(BaseModel):
+    draft: CardDraft
+    drafted_by: Literal["model", "rules"]  # which path wrote it, so the screen can say
+    similar: list[ItemSummary]  # at most 3, from any platform

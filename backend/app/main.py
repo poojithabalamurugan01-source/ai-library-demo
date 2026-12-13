@@ -12,7 +12,7 @@ from app.auth import can_review, current_user, reviewer
 from app.config import settings
 from app.db import get_db
 from app.models import Item, Request, User
-from app.schemas import DecisionIn, ItemDetail, ItemList, ItemType, Me, PlatformAccess, PublishOptions, RequestQueue, ReviewIn, UseResult
+from app.schemas import DecisionIn, DraftIn, DraftOut, ItemDetail, ItemList, ItemType, Me, PlatformAccess, PublishOptions, RequestQueue, ReviewIn, UseResult
 from app.seed import init_db
 
 ROLE_LABELS = {"user": "Library User", "curator": "Curator", "owner": "AI Library Owner"}
@@ -72,6 +72,13 @@ def get_publish_options(user: User = Depends(current_user), db: Session = Depend
     """The choices the publish form offers: platforms the caller can use,
     item types, departments and data sensitivity levels."""
     return publishing.options(db, user)
+
+
+@app.post("/api/items/draft", response_model=DraftOut)
+def draft_item(body: DraftIn, user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    """Drafts a card from pasted instructions and lists similar items already
+    in the library. Saves nothing: the owner corrects the draft, then submits."""
+    return publishing.draft(db, user, body.platform, body.type, body.open_url, body.instructions, body.connectors)
 
 
 @app.get("/api/items", response_model=ItemList)
