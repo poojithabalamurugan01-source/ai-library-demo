@@ -20,6 +20,10 @@ def make_engine(url: str) -> Engine:
     if url in ("sqlite://", "sqlite:///:memory:"):
         # An in-memory database lives in one connection, so share that one (used by tests).
         options["poolclass"] = StaticPool
+    if not is_sqlite:
+        # Azure SQL's free tier sleeps when idle and drops old connections:
+        # test each connection before use and refresh them every half hour.
+        options.update(pool_pre_ping=True, pool_recycle=1800)
     engine = create_engine(url, **options)
     if is_sqlite:
         # SQLite ignores foreign keys unless asked. Azure SQL always enforces them.

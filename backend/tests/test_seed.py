@@ -29,3 +29,39 @@ def test_item_owners_and_commenters_are_users_with_no_special_role(db):
     assert checker.owner.role == "user"
     assert checker.owner.email.endswith("@example.com")
     assert sorted(r.user.name for r in checker.reviews) == ["Felix Aubert", "Sana Whitlock"]
+
+
+def test_wait_for_database_retries_until_it_answers(monkeypatch):
+    """A sleeping database refuses the first tries; startup keeps trying."""
+    from sqlalchemy.exc import OperationalError
+
+    from app import seed
+
+    calls = {"n": 0}
+    real_connect = seed.engine.connect
+
+    def flaky_connect():
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise OperationalError("connect", {}, Exception("database is paused"))
+        return real_connect()
+
+    monkeypatch.setattr(seed, "sleep", lambda _s: None)
+    monkeypatch.setattr(seed.engine, "connect", flaky_connect)
+    seed.wait_for_database(attempts=5)
+    assert calls["n"] == 3
+
+
+def test_wait_for_database_gives_up_after_the_last_attempt(monkeypatch):
+    import pytest
+    from sqlalchemy.exc import OperationalError
+
+    from app import seed
+
+    def always_down():
+        raise OperationalError("connect", {}, Exception("database is paused"))
+
+    monkeypatch.setattr(seed, "sleep", lambda _s: None)
+    monkeypatch.setattr(seed.engine, "connect", always_down)
+    with pytest.raises(OperationalError):
+        seed.wait_for_database(attempts=2)

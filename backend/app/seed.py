@@ -11,8 +11,10 @@ import re
 import sys
 from datetime import date, datetime, time
 from pathlib import Path
+from time import sleep
 
 from sqlalchemy import select
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
 from app import models
@@ -117,8 +119,22 @@ def seed(db: Session) -> None:
     db.commit()
 
 
+def wait_for_database(attempts: int = 8, pause_seconds: float = 15) -> None:
+    """Azure SQL's free tier pauses when idle and takes about a minute to
+    wake, refusing connections meanwhile. Keep trying before giving up."""
+    for attempt in range(1, attempts + 1):
+        try:
+            with engine.connect():
+                return
+        except OperationalError:
+            if attempt == attempts:
+                raise
+            sleep(pause_seconds)
+
+
 def init_db(seed_if_empty: bool) -> None:
     """Creates any missing tables and, for the demo, fills an empty database."""
+    wait_for_database()
     Base.metadata.create_all(engine)
     if seed_if_empty:
         with SessionLocal() as db:
