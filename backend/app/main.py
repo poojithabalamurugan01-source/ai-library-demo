@@ -7,12 +7,12 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from adapters import ADAPTERS
-from app import items, review_queue
+from app import items, publishing, review_queue
 from app.auth import can_review, current_user, reviewer
 from app.config import settings
 from app.db import get_db
 from app.models import Item, Request, User
-from app.schemas import DecisionIn, ItemDetail, ItemList, ItemType, Me, PlatformAccess, RequestQueue, ReviewIn, UseResult
+from app.schemas import DecisionIn, ItemDetail, ItemList, ItemType, Me, PlatformAccess, PublishOptions, RequestQueue, ReviewIn, UseResult
 from app.seed import init_db
 
 ROLE_LABELS = {"user": "Library User", "curator": "Curator", "owner": "AI Library Owner"}
@@ -65,6 +65,13 @@ def get_me(user: User = Depends(current_user)) -> Me:
             for key, adapter in ADAPTERS.items()
         ],
     )
+
+
+@app.get("/api/publish/options", response_model=PublishOptions)
+def get_publish_options(user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    """The choices the publish form offers: platforms the caller can use,
+    item types, departments and data sensitivity levels."""
+    return publishing.options(db, user)
 
 
 @app.get("/api/items", response_model=ItemList)

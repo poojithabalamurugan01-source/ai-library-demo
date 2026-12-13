@@ -144,3 +144,15 @@ class UseResult(BaseModel):
     kind: Literal["open", "copy"]
     url: str | None  # set when kind is open
     text: str | None  # set when kind is copy
+
+
+class Choice(BaseModel):
+    key: str
+    label: str
+
+
+class PublishOptions(BaseModel):
+    platforms: list[Choice]  # only the platforms the caller can use
+    types: list[Choice]
+    departments: list[Choice]
+    data_sensitivities: list[Choice]
