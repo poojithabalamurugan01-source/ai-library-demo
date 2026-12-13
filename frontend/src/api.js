@@ -92,3 +92,42 @@ export function listRequests() {
 export function decideRequest(id, { decision, note = '' }) {
   return request(`/api/requests/${encodeURIComponent(id)}/decision`, { method: 'POST', json: { decision, note } })
 }
+
+// ---- GET /api/publish/options ----
+// The choices the publish form offers this user.
+
+export function getPublishOptions() {
+  return request('/api/publish/options')
+}
+
+// ---- POST /api/items/draft ----
+// Returns { draft, drafted_by, similar }. Saves nothing.
+
+export function draftItem(pasted) {
+  return request('/api/items/draft', { method: 'POST', json: pasted })
+}
+
+// ---- POST /api/items ----
+// Saves the card as "submitted" and puts it in the curator's queue.
+
+export function createItem(card) {
+  return request('/api/items', { method: 'POST', json: card })
+}
+
+// ---- GET /api/my/items ----
+
+export function listMyItems() {
+  return request('/api/my/items')
+}
+
+// ---- POST /api/items/{id}/verify ---- (the item's owner)
+
+export function verifyItem(id) {
+  return request(`${itemPath(id)}/verify`, { method: 'POST' })
+}
+
+// ---- POST /api/demo/reset ---- (AI Library Owner, demo mode only)
+
+export function resetDemo() {
+  return request('/api/demo/reset', { method: 'POST' })
+}

@@ -153,3 +153,11 @@ Step 6 is last on purpose: the whole flow works and can be demonstrated before a
 1. **Which model provider drafts the card.** The code is the same shape for any of them. The client's choice should follow what their security team has approved.
 2. **Re-check period.** 90 days is `RECHECK_DAYS` in `items.py`. A starting guess.
 3. **Who may publish.** This note allows anyone with access to the platform. The client may want a named "item owner" group instead.
+
+## As built
+
+All six steps are done. Three things differ from the plan above:
+
+- `POST /api/demo/reset` was added. It puts the made-up data back to its starting state, works only in demo mode and only for the AI Library Owner, and has a link in the footer for that role. It exists so the demo can be repeated.
+- In the demo data, Maya Lindqvist now owns "SharePoint Policy Finder" (last confirmed in July), so "Still accurate" can be shown without waiting 90 days.
+- The model path uses the Anthropic SDK with `DRAFT_MODEL` defaulting to `claude-opus-5-5`. This is a default for the demo, not the client's decision (open decision 1). A refusal, a timeout or an unreadable reply all fall back to the rules draft.

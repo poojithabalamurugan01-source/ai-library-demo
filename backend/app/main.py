@@ -76,6 +76,7 @@ def get_me(user: User = Depends(current_user)) -> Me:
         role=user.role,
         role_label=ROLE_LABELS[user.role],
         can_review=can_review(user),
+        can_reset_demo=settings.demo_mode and user.role == "owner",
         platforms=[
             PlatformAccess(key=key, label=adapter.label, has_access=adapter.has_access(user))
             for key, adapter in ADAPTERS.items()

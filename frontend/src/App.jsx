@@ -4,6 +4,7 @@ import FindPanel from './components/FindPanel.jsx'
 import ItemList from './components/ItemList.jsx'
 import ItemDetail from './components/ItemDetail.jsx'
 import ReviewQueue from './components/ReviewQueue.jsx'
+import PublishForm from './components/PublishForm.jsx'
 
 const START_FILTERS = { q: '', type: '', platform: '', onlyMine: true }
 
@@ -44,6 +45,18 @@ export default function App() {
     setView('find')
     setSelectedId(null)
     setFilters(START_FILTERS)
+  }
+
+  async function resetDemo() {
+    if (!window.confirm('Put all demo data back to its starting state? Ratings, requests and new cards are removed.')) return
+    try {
+      await api.resetDemo()
+      notify('Demo data reset')
+      setSelectedId(null)
+      refresh()
+    } catch (e) {
+      notify(e.message)
+    }
   }
 
   function changeFilters(next) {
@@ -96,6 +109,9 @@ export default function App() {
           <button type="button" className={view === 'find' ? 'on' : ''} onClick={() => setView('find')}>
             Find
           </button>
+          <button type="button" className={view === 'publish' ? 'on' : ''} onClick={() => setView('publish')}>
+            Publish
+          </button>
           {me.can_review && (
             <button type="button" className={view === 'queue' ? 'on' : ''} onClick={() => setView('queue')}>
               Review queue {waiting > 0 && <span className="badge">{waiting}</span>}
@@ -105,6 +121,15 @@ export default function App() {
 
         {view === 'find' ? (
           <FindPanel me={me} filters={filters} onChange={changeFilters} />
+        ) : view === 'publish' ? (
+          <div className="find">
+            <p className="kicker">Publish</p>
+            <h1>Add what you've built</h1>
+            <p className="lede">
+              Paste the link and the instructions. The library drafts the card, you correct it, and a curator approves
+              it. The agent stays where you built it; the library only lists it.
+            </p>
+          </div>
         ) : (
           <div className="find">
             <p className="kicker">{me.role_label}</p>
@@ -129,6 +154,14 @@ export default function App() {
           </label>
           <span className="muted-dark">
             <strong>{me.name}</strong> · {me.role_label}
+            {me.can_reset_demo && (
+              <>
+                {' · '}
+                <button type="button" className="link link-dark" onClick={resetDemo}>
+                  Reset demo data
+                </button>
+              </>
+            )}
           </span>
         </footer>
       </section>
@@ -136,6 +169,8 @@ export default function App() {
       <main className="right">
         {view === 'queue' ? (
           <ReviewQueue userId={me.id} onChanged={refresh} notify={notify} />
+        ) : view === 'publish' ? (
+          <PublishForm userId={me.id} onChanged={refresh} notify={notify} />
         ) : selectedId ? (
           <ItemDetail
             key={`${selectedId}-${me.id}`}

@@ -60,3 +60,11 @@ cd backend && .venv/bin/python -m app.seed --reset
 Every push to `main` runs `.github/workflows/deploy.yml`: it runs the tests,
 builds the front end into `backend/static`, and deploys `backend/` to Azure
 App Service. The App Service startup command is `sh startup.sh`.
+
+## AI drafting on the publish form (optional)
+
+The publish form drafts a card from pasted instructions. With no setup it uses
+simple rules. To have a language model write the draft instead, add an app
+setting named `DRAFT_API_KEY` (and optionally `DRAFT_MODEL`) on the App Service,
+the same way as `DATABASE_URL`. Never commit the key. If the model call fails
+or takes longer than 20 seconds, the form falls back to the rules draft.

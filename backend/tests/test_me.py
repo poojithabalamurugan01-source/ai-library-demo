@@ -41,3 +41,9 @@ def test_me_refuses_demo_header_when_demo_mode_is_off(monkeypatch):
     monkeypatch.setattr(settings, "demo_mode", False)
     response = client.get("/api/me", headers={"X-Demo-User": "u3"})
     assert response.status_code == 401
+
+
+def test_me_says_only_the_library_owner_can_reset_the_demo():
+    assert client.get("/api/me").json()["can_reset_demo"] is False
+    assert client.get("/api/me", headers={"X-Demo-User": "u2"}).json()["can_reset_demo"] is False
+    assert client.get("/api/me", headers={"X-Demo-User": "u3"}).json()["can_reset_demo"] is True

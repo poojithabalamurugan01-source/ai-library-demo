@@ -18,6 +18,7 @@ class Me(BaseModel):
     role: str
     role_label: str
     can_review: bool
+    can_reset_demo: bool
     platforms: list[PlatformAccess]
 
 

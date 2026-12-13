@@ -12,5 +12,10 @@ class Settings:
     # (Entra ID) supplies the signed-in user instead.
     demo_mode: bool = os.environ.get("DEMO_MODE", "true").lower() == "true"
 
+    # The drafting model for the publish form. No key means the rules-based
+    # draft is used. The key is an app setting on Azure, never in code.
+    draft_api_key: str = os.environ.get("DRAFT_API_KEY", "")
+    draft_model: str = os.environ.get("DRAFT_MODEL", "claude-opus-5-5")
+
 
 settings = Settings()
