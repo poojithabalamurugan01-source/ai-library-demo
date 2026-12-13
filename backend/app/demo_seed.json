@@ -1,0 +1,716 @@
+{
+  "items": [
+    {
+      "status": "approved",
+      "feed_mode": "manual",
+      "picked": true,
+      "data_sensitivity": "confidential",
+      "platform_details": {},
+      "comments": [
+        {
+          "name": "Felix Aubert",
+          "stars": 5,
+          "comment": "Caught a missing termination clause on my first try."
+        },
+        {
+          "name": "Sana Whitlock",
+          "stars": 4,
+          "comment": "Good first pass. Still needs Legal for anything unusual."
+        }
+      ],
+      "id": "i1",
+      "name": "Contract Clause Checker",
+      "description": "Checks a contract draft against the standard clause set and flags missing or risky wording.",
+      "type": "agent",
+      "platform": "copilot",
+      "department": "Legal Operations",
+      "owner": "Nadia Brandt",
+      "version": "1.3",
+      "updated": "2026-12-02",
+      "last_verified": "2026-12-02",
+      "rating_sum": 216.2,
+      "rating_count": 47,
+      "uses": 412,
+      "created": "2026-05-11",
+      "good_for": [
+        "First review of supplier and customer contracts",
+        "Spotting missing liability, data-protection or termination clauses",
+        "Preparing questions for Legal before sign-off"
+      ],
+      "how_to": [
+        "Open the agent in M365 Copilot",
+        "Attach the contract (Word or PDF) or paste the text",
+        "Ask: \"Check this against our standard clauses\""
+      ],
+      "assets": [
+        {
+          "kind": "Instructions",
+          "content": "You review contract drafts. Compare each clause with the standard clause set. List clauses that are missing, changed or unusual, and show the standard wording beside each. Do not give legal advice; end with questions for the Legal team."
+        },
+        {
+          "kind": "Connectors needed",
+          "content": "Legal document library (read only)"
+        }
+      ]
+    },
+    {
+      "status": "approved",
+      "feed_mode": "manual",
+      "picked": true,
+      "data_sensitivity": "internal",
+      "platform_details": {},
+      "comments": [
+        {
+          "name": "Hugo Marchetti",
+          "stars": 5,
+          "comment": "I use this after every stand-up."
+        }
+      ],
+      "id": "i2",
+      "name": "Meeting recap to actions",
+      "description": "Turns meeting notes or a transcript into decisions, owners and due dates.",
+      "type": "prompt",
+      "platform": "copilot",
+      "department": "All",
+      "owner": "Jonas Petrov",
+      "version": "2.0",
+      "updated": "2026-11-18",
+      "last_verified": "2026-11-18",
+      "rating_sum": 404.8,
+      "rating_count": 88,
+      "uses": 530,
+      "created": "2026-03-02",
+      "good_for": [
+        "Weekly team meetings",
+        "Client calls with follow-ups",
+        "Catching up on a meeting you missed"
+      ],
+      "how_to": [
+        "Copy the prompt",
+        "Paste it into your AI tool",
+        "Add your notes or transcript below it"
+      ],
+      "assets": [
+        {
+          "kind": "Prompt text",
+          "content": "Read the meeting notes below. List: 1) decisions made, 2) actions, each with an owner and a due date, 3) open questions. Use short bullet points. If an owner or date is missing, write \"not agreed\".\n\nNotes:\n"
+        }
+      ]
+    },
+    {
+      "status": "approved",
+      "feed_mode": "manual",
+      "picked": false,
+      "data_sensitivity": "internal",
+      "platform_details": {},
+      "comments": [],
+      "id": "i3",
+      "name": "Release Notes Writer",
+      "description": "Turns a list of merged changes into customer-friendly release notes.",
+      "type": "skill",
+      "platform": "claude",
+      "department": "Product Engineering",
+      "owner": "Erin Castellano",
+      "version": "0.9",
+      "updated": "2026-11-25",
+      "last_verified": "2026-11-25",
+      "rating_sum": 23,
+      "rating_count": 5,
+      "uses": 64,
+      "created": "2026-10-20",
+      "good_for": [
+        "Sprint release notes",
+        "Changelog entries",
+        "Customer update emails"
+      ],
+      "how_to": [
+        "Enable the skill in Claude",
+        "Paste the list of merged changes",
+        "Ask for release notes for a named audience"
+      ],
+      "assets": [
+        {
+          "kind": "Skill instructions",
+          "content": "Group changes into New, Improved and Fixed. Write one sentence per change in plain language, from the customer's point of view. Leave out internal ticket numbers and refactoring."
+        }
+      ]
+    },
+    {
+      "status": "approved",
+      "feed_mode": "manual",
+      "picked": false,
+      "data_sensitivity": "internal",
+      "platform_details": {},
+      "comments": [],
+      "id": "i4",
+      "name": "Summarize a regulatory update for clients",
+      "description": "Explains a new regulation in plain language for a client email: what changed, who it affects, what to do.",
+      "type": "prompt",
+      "platform": "copilot",
+      "department": "Compliance Insights",
+      "owner": "Leila Haddad",
+      "version": "1.1",
+      "updated": "2026-11-04",
+      "last_verified": "2026-11-04",
+      "rating_sum": 151.8,
+      "rating_count": 33,
+      "uses": 344,
+      "created": "2026-04-15",
+      "tags": [
+        "new rule explained",
+        "regulation",
+        "law change"
+      ],
+      "good_for": [
+        "Client newsletters",
+        "Explaining a new rule to non-specialists",
+        "A first draft for an expert to check"
+      ],
+      "how_to": [
+        "Copy the prompt",
+        "Paste the regulation text or a link summary below it",
+        "Have a subject expert check the draft before sending"
+      ],
+      "assets": [
+        {
+          "kind": "Prompt text",
+          "content": "Summarize the regulatory update below for a client email. Use three headings: What changed, Who it affects, What to do. Plain language, under 200 words, no legal advice.\n\nUpdate:\n"
+        }
+      ]
+    },
+    {
+      "status": "approved",
+      "feed_mode": "manual",
+      "picked": false,
+      "data_sensitivity": "internal",
+      "platform_details": {},
+      "comments": [],
+      "id": "i5",
+      "name": "Brand Writer",
+      "description": "Rewrites text in the company tone of voice: plain, confident, sentence case.",
+      "type": "skill",
+      "platform": "copilot",
+      "department": "Brand and Communications",
+      "owner": "Oscar Nyberg",
+      "version": "1.4",
+      "updated": "2026-10-30",
+      "last_verified": "2026-10-30",
+      "rating_sum": 133.4,
+      "rating_count": 29,
+      "uses": 301,
+      "created": "2026-02-10",
+      "good_for": [
+        "Web copy",
+        "Customer emails",
+        "Slide headlines"
+      ],
+      "how_to": [
+        "Open the skill in M365 Copilot",
+        "Paste your draft",
+        "Ask: \"Rewrite this in our tone of voice\""
+      ],
+      "assets": [
+        {
+          "kind": "Skill instructions",
+          "content": "Rewrite the text in a plain, confident voice. Use sentence case for headings, short sentences and active verbs. Remove jargon and superlatives. Keep every fact unchanged."
+        }
+      ]
+    },
+    {
+      "status": "approved",
+      "feed_mode": "manual",
+      "picked": false,
+      "data_sensitivity": "internal",
+      "platform_details": {
+        "access_group": "SG-AI-Copilot-Jira-Plugin"
+      },
+      "comments": [],
+      "id": "i6",
+      "name": "Jira Story Assistant",
+      "description": "Drafts Jira user stories with acceptance criteria from a short feature description.",
+      "type": "plugin",
+      "platform": "copilot",
+      "department": "Product Engineering",
+      "owner": "Dmitri Solberg",
+      "version": "1.0",
+      "updated": "2026-11-12",
+      "last_verified": "2026-11-12",
+      "rating_sum": 79.8,
+      "rating_count": 19,
+      "uses": 205,
+      "created": "2026-06-01",
+      "good_for": [
+        "Backlog grooming",
+        "Turning a feature idea into stories",
+        "Consistent acceptance criteria"
+      ],
+      "how_to": [
+        "Request access to the plugin",
+        "Open it in M365 Copilot",
+        "Describe the feature in two or three sentences"
+      ],
+      "assets": [
+        {
+          "kind": "Instructions",
+          "content": "Write user stories in the form \"As a ..., I want ..., so that ...\". Add three to five acceptance criteria per story in Given/When/Then form. Create the stories as drafts, never as committed work."
+        },
+        {
+          "kind": "Connectors needed",
+          "content": "Jira (create draft issues)"
+        }
+      ]
+    },
+    {
+      "status": "approved",
+      "feed_mode": "manual",
+      "picked": false,
+      "data_sensitivity": "client",
+      "platform_details": {},
+      "comments": [],
+      "id": "i7",
+      "name": "Client Deal Briefing",
+      "description": "Builds a one-page briefing on a client before a meeting from CRM notes and recent news.",
+      "type": "agent",
+      "platform": "copilot",
+      "department": "Sales Enablement",
+      "owner": "Camille Ferreira",
+      "version": "1.2",
+      "updated": "2026-11-20",
+      "last_verified": "2026-11-20",
+      "rating_sum": 82,
+      "rating_count": 20,
+      "uses": 190,
+      "created": "2026-05-28",
+      "good_for": [
+        "Preparing for a client meeting",
+        "Account handovers",
+        "Quarterly account reviews"
+      ],
+      "how_to": [
+        "Open the agent in M365 Copilot",
+        "Name the client account",
+        "Ask for a one-page briefing"
+      ],
+      "assets": [
+        {
+          "kind": "Instructions",
+          "content": "Build a one-page client briefing with: account summary, open opportunities, last three interactions, recent public news, suggested talking points. Cite the CRM record for each fact."
+        },
+        {
+          "kind": "Connectors needed",
+          "content": "CRM (read only), news search"
+        }
+      ]
+    },
+    {
+      "status": "submitted",
+      "feed_mode": "manual",
+      "picked": false,
+      "data_sensitivity": "client",
+      "platform_details": {},
+      "comments": [],
+      "id": "i8",
+      "name": "Audit Evidence Collector",
+      "description": "Gathers the evidence an auditor asked for from engagement files and lists what's still missing.",
+      "type": "agent",
+      "platform": "copilot",
+      "department": "Tax and Accounting",
+      "owner": "Rafael Dunmore",
+      "version": "0.1",
+      "updated": "2026-12-10",
+      "last_verified": "2026-12-10",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "uses": 0,
+      "created": "2026-12-10",
+      "good_for": [
+        "Audit preparation",
+        "Tracking outstanding evidence requests",
+        "Year-end engagements"
+      ],
+      "how_to": [
+        "Open the agent in M365 Copilot",
+        "Paste the auditor's request list",
+        "Review the evidence table it returns"
+      ],
+      "assets": [
+        {
+          "kind": "Instructions",
+          "content": "For each item on the auditor's request list, find the matching document in the engagement files. Return a table: request, document found, location, status. List requests with no match under \"Still missing\"."
+        },
+        {
+          "kind": "Connectors needed",
+          "content": "Engagement files library (read only)"
+        }
+      ]
+    },
+    {
+      "status": "approved",
+      "feed_mode": "manual",
+      "picked": false,
+      "data_sensitivity": "confidential",
+      "platform_details": {},
+      "comments": [],
+      "id": "i9",
+      "name": "Cash Flow Variance Explainer",
+      "description": "Compares actual cash flow with forecast and explains the biggest variances in plain language.",
+      "type": "agent",
+      "platform": "claude",
+      "department": "Finance",
+      "owner": "Greta Vasquez",
+      "version": "1.1",
+      "updated": "2026-11-08",
+      "last_verified": "2026-11-08",
+      "rating_sum": 52.8,
+      "rating_count": 12,
+      "uses": 96,
+      "created": "2026-08-19",
+      "tags": [
+        "cashflow",
+        "forecast",
+        "variance commentary"
+      ],
+      "good_for": [
+        "Month-end close",
+        "Forecast review meetings",
+        "Explaining variances to non-finance colleagues"
+      ],
+      "how_to": [
+        "Open the agent in Claude",
+        "Upload the actuals and forecast spreadsheets",
+        "Ask for the top five variances with reasons"
+      ],
+      "assets": [
+        {
+          "kind": "Instructions",
+          "content": "Compare actual cash flow with forecast by category. Rank variances by absolute size. For the top five, give the amount, the percentage and a likely reason drawn from the data. Mark anything you are unsure about."
+        }
+      ]
+    },
+    {
+      "status": "approved",
+      "feed_mode": "manual",
+      "picked": false,
+      "data_sensitivity": "internal",
+      "platform_details": {},
+      "comments": [],
+      "id": "i10",
+      "name": "Cash flow commentary prompt",
+      "description": "Writes short management commentary on monthly cash flow from a pasted table.",
+      "type": "prompt",
+      "platform": "chatgpt",
+      "department": "Finance",
+      "owner": "Isaac Thornbury",
+      "version": "1.0",
+      "updated": "2026-10-14",
+      "last_verified": "2026-10-14",
+      "rating_sum": 111.8,
+      "rating_count": 26,
+      "uses": 240,
+      "created": "2026-06-22",
+      "tags": [
+        "cashflow",
+        "variance",
+        "month-end"
+      ],
+      "good_for": [
+        "Monthly finance packs",
+        "Board report drafts",
+        "Quick variance notes"
+      ],
+      "how_to": [
+        "Copy the prompt",
+        "Paste your cash flow table below it",
+        "Check the figures against the source before sharing"
+      ],
+      "assets": [
+        {
+          "kind": "Prompt text",
+          "content": "Write management commentary on the cash flow table below. Three short paragraphs: operating, investing, financing. Mention the largest movement in each and its cause if the table shows one. Do not invent figures.\n\nTable:\n"
+        }
+      ]
+    },
+    {
+      "status": "approved",
+      "feed_mode": "manual",
+      "picked": false,
+      "data_sensitivity": "internal",
+      "platform_details": {},
+      "comments": [],
+      "id": "i11",
+      "name": "Tax Rule Change Tracker",
+      "description": "Watches a list of tax topics and summarizes rule changes with their effective dates.",
+      "type": "agent",
+      "platform": "chatgpt",
+      "department": "Tax and Accounting",
+      "owner": "Priscilla Okoye",
+      "version": "1.5",
+      "updated": "2026-11-27",
+      "last_verified": "2026-11-27",
+      "rating_sum": 76.5,
+      "rating_count": 17,
+      "uses": 150,
+      "created": "2026-04-30",
+      "good_for": [
+        "Weekly tax update digests",
+        "Checking whether a rule changed",
+        "Preparing client alerts"
+      ],
+      "how_to": [
+        "Open the agent in ChatGPT",
+        "Name the tax topics and jurisdictions",
+        "Ask for changes since a given date"
+      ],
+      "assets": [
+        {
+          "kind": "Instructions",
+          "content": "For each named tax topic, list rule changes since the given date: what changed, effective date, who is affected, source. Say \"no change found\" when there is none. Never guess an effective date."
+        },
+        {
+          "kind": "Connectors needed",
+          "content": "Web search"
+        }
+      ]
+    },
+    {
+      "status": "approved",
+      "feed_mode": "manual",
+      "picked": false,
+      "data_sensitivity": "internal",
+      "platform_details": {},
+      "comments": [],
+      "id": "i12",
+      "name": "Clinical Content Citation Checker",
+      "description": "Checks that each clinical statement in a draft has a citation and that the citation supports it.",
+      "type": "agent",
+      "platform": "claude",
+      "department": "Health",
+      "owner": "Dr. Anneke Rowe",
+      "version": "1.0",
+      "updated": "2026-11-15",
+      "last_verified": "2026-11-15",
+      "rating_sum": 103.4,
+      "rating_count": 22,
+      "uses": 175,
+      "created": "2026-07-07",
+      "good_for": [
+        "Editorial review of clinical content",
+        "Finding unsupported statements",
+        "Preparing a draft for medical review"
+      ],
+      "how_to": [
+        "Open the agent in Claude",
+        "Upload the draft and its reference list",
+        "Review the table of statements and citations"
+      ],
+      "assets": [
+        {
+          "kind": "Instructions",
+          "content": "List every clinical statement in the draft. For each, give its citation and say whether the cited source supports it: yes, partly, no or not checked. Flag statements with no citation. A medical editor makes the final call."
+        }
+      ]
+    },
+    {
+      "status": "approved",
+      "feed_mode": "manual",
+      "picked": false,
+      "data_sensitivity": "internal",
+      "platform_details": {},
+      "comments": [],
+      "id": "i13",
+      "name": "Customer Support Reply Drafter",
+      "description": "Drafts a polite, accurate reply to a customer email from the ticket history.",
+      "type": "prompt",
+      "platform": "chatgpt",
+      "department": "Customer Support",
+      "owner": "Benedikt Lowe",
+      "version": "3.1",
+      "updated": "2026-12-01",
+      "last_verified": "2026-12-01",
+      "rating_sum": 616,
+      "rating_count": 140,
+      "uses": 1280,
+      "created": "2026-01-20",
+      "good_for": [
+        "First replies to support tickets",
+        "Difficult or upset customers",
+        "Keeping replies consistent across the team"
+      ],
+      "how_to": [
+        "Copy the prompt",
+        "Paste the customer email and ticket history below it",
+        "Edit the draft before sending"
+      ],
+      "assets": [
+        {
+          "kind": "Prompt text",
+          "content": "Draft a reply to the customer email below. Acknowledge the issue, answer the question, give the next step and a time frame. Warm, direct, under 150 words. Do not promise anything the ticket history does not support.\n\nEmail and history:\n"
+        }
+      ]
+    },
+    {
+      "status": "approved",
+      "feed_mode": "manual",
+      "picked": false,
+      "data_sensitivity": "internal",
+      "platform_details": {},
+      "comments": [],
+      "id": "i14",
+      "name": "Sprint Retro Summarizer",
+      "description": "Groups sprint retrospective notes into themes and suggests two actions for the next sprint.",
+      "type": "agent",
+      "platform": "claude",
+      "department": "Product Engineering",
+      "owner": "Yusuf Adeyemi",
+      "version": "1.0",
+      "updated": "2026-12-08",
+      "last_verified": "2026-12-08",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "uses": 3,
+      "created": "2026-12-08",
+      "good_for": [
+        "Sprint retrospectives",
+        "Spotting repeated problems across sprints",
+        "Sharing a retro summary with stakeholders"
+      ],
+      "how_to": [
+        "Open the agent in Claude",
+        "Paste the retro board notes",
+        "Ask for themes and two suggested actions"
+      ],
+      "assets": [
+        {
+          "kind": "Instructions",
+          "content": "Group the retro notes into Went well, To improve and Ideas. Name up to four themes. Suggest two actions for the next sprint, each small enough for one person to own."
+        }
+      ]
+    },
+    {
+      "status": "approved",
+      "feed_mode": "manual",
+      "picked": false,
+      "data_sensitivity": "internal",
+      "platform_details": {},
+      "comments": [],
+      "id": "i15",
+      "name": "SharePoint Policy Finder",
+      "description": "Finds the right HR policy on the intranet and quotes the relevant section.",
+      "type": "plugin",
+      "platform": "copilot",
+      "department": "HR",
+      "owner": "Marguerite Oyelaran",
+      "version": "0.8",
+      "updated": "2026-07-20",
+      "last_verified": "2026-07-20",
+      "rating_sum": 54.6,
+      "rating_count": 14,
+      "uses": 88,
+      "created": "2026-03-18",
+      "good_for": [
+        "Leave and travel policy questions",
+        "New joiner questions",
+        "Finding the current version of a policy"
+      ],
+      "how_to": [
+        "Open the plugin in M365 Copilot",
+        "Ask your policy question",
+        "Follow the link to the full policy"
+      ],
+      "assets": [
+        {
+          "kind": "Instructions",
+          "content": "Search the HR policy library for the question. Quote the relevant section word for word, name the policy and its version date, and link to it. If two policies disagree, show both."
+        },
+        {
+          "kind": "Connectors needed",
+          "content": "SharePoint HR policy library (read only)"
+        }
+      ]
+    },
+    {
+      "status": "sent_back",
+      "feed_mode": "manual",
+      "picked": false,
+      "data_sensitivity": "confidential",
+      "platform_details": {},
+      "comments": [],
+      "id": "i16",
+      "name": "RFP Answer Assistant",
+      "description": "Drafts answers to RFP questions from past approved responses.",
+      "type": "agent",
+      "platform": "chatgpt",
+      "department": "Sales Enablement",
+      "owner": "Colm Estrada",
+      "version": "0.2",
+      "updated": "2026-12-05",
+      "last_verified": "2026-12-05",
+      "rating_sum": 0,
+      "rating_count": 0,
+      "uses": 0,
+      "created": "2026-12-05",
+      "good_for": [
+        "First drafts of RFP answers",
+        "Reusing approved wording",
+        "Short deadlines"
+      ],
+      "how_to": [
+        "Open the agent in ChatGPT",
+        "Paste the RFP question",
+        "Review the draft and its sources"
+      ],
+      "assets": [
+        {
+          "kind": "Instructions",
+          "content": "Answer the RFP question using only past approved responses. Cite the response each sentence came from."
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "user_id": "u1",
+      "item_id": "i2",
+      "action": "copy",
+      "at": "2026-12-11T10:05:00"
+    },
+    {
+      "user_id": "u1",
+      "item_id": "i5",
+      "action": "open",
+      "at": "2026-12-10T15:40:00"
+    }
+  ],
+  "requests": [
+    {
+      "id": "r1",
+      "kind": "publish",
+      "item_id": "i8",
+      "user_name": "Rafael Dunmore",
+      "status": "pending",
+      "created": "2026-12-10",
+      "decided_by": null,
+      "note": ""
+    },
+    {
+      "id": "r2",
+      "kind": "access",
+      "item_id": "i6",
+      "user_name": "Hugo Marchetti",
+      "status": "pending",
+      "created": "2026-12-11",
+      "decided_by": null,
+      "note": ""
+    },
+    {
+      "id": "r3",
+      "kind": "publish",
+      "item_id": "i16",
+      "user_name": "Colm Estrada",
+      "status": "sent_back",
+      "created": "2026-12-05",
+      "decided_by": "Tomas Reyes",
+      "note": "Please say where the past responses are stored and who can read them."
+    }
+  ]
+}

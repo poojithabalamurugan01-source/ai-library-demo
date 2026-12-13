@@ -1,0 +1,52 @@
+# Tests the back end, builds the React front end into it, and deploys the
+# result to Azure App Service. Runs on every push to main.
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  # The App Service name. Not a secret: it is part of the public web address.
+  AZURE_WEBAPP_NAME: ai-library-demo-pb26
+  # True once the publish profile has been saved as a repository secret.
+  CAN_DEPLOY: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE != '' }}
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install back end packages and run the tests
+        working-directory: backend
+        run: |
+          pip install -r requirements.txt -r requirements-dev.txt
+          python -m pytest -q
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Build the front end into backend/static
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy to Azure App Service
+        # Skipped (tests and build still run) until the secret exists.
+        if: env.CAN_DEPLOY == 'true'
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          # The secret is the publish profile downloaded from the Azure portal.
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: backend

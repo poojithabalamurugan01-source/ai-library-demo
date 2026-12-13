@@ -1,0 +1,9 @@
+node_modules/
+dist/
+backend/static/
+__pycache__/
+.venv/
+.env
+*.db
+*.docx
+.DS_Store
