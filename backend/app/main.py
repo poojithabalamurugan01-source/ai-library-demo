@@ -3,6 +3,7 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from adapters import ADAPTERS
@@ -10,7 +11,7 @@ from app import items, review_queue
 from app.auth import can_review, current_user, reviewer
 from app.config import settings
 from app.db import get_db
-from app.models import Request, User
+from app.models import Item, Request, User
 from app.schemas import DecisionIn, ItemDetail, ItemList, ItemType, Me, PlatformAccess, RequestQueue, ReviewIn, UseResult
 from app.seed import init_db
 
@@ -25,6 +26,20 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="AI Library (demo)", lifespan=lifespan)
+
+
+@app.get("/api/health")
+def health(db: Session = Depends(get_db)):
+    """Shows the app is up and which kind of database it is using.
+    Reports the database type and row counts only, never the connection details."""
+    kinds = {"sqlite": "SQLite (local file)", "mssql": "Azure SQL"}
+    dialect = db.get_bind().dialect.name
+    return {
+        "status": "ok",
+        "database": kinds.get(dialect, dialect),
+        "items": db.scalar(select(func.count()).select_from(Item)),
+        "users": db.scalar(select(func.count()).select_from(User)),
+    }
 
 
 def approved_item(item_id: str, user: User, db: Session):
