@@ -49,8 +49,8 @@ export function getMe() {
 
 // ---- GET /api/items ----
 
-export function listItems({ q = '', type = '', platform = '', onlyMine = true } = {}) {
-  const params = new URLSearchParams({ q, only_mine: onlyMine })
+export function listItems({ q = '', type = '', platform = '', onlyMine = true, sort = 'relevance' } = {}) {
+  const params = new URLSearchParams({ q, only_mine: onlyMine, sort })
   if (type) params.set('type', type)
   if (platform) params.set('platform', platform)
   return request(`/api/items?${params}`)

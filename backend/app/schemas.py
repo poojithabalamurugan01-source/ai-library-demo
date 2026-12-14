@@ -23,6 +23,7 @@ class Me(BaseModel):
 
 
 ItemType = Literal["agent", "prompt", "skill", "plugin"]
+SortOrder = Literal["relevance", "rating", "most_used", "newest"]
 
 
 class Action(BaseModel):
@@ -52,8 +53,15 @@ class ItemSummary(BaseModel):
     tags: list[Tag]
 
 
+class SortChoice(BaseModel):
+    key: SortOrder
+    label: str
+
+
 class ItemList(BaseModel):
     items: list[ItemSummary]
+    sort: SortOrder
+    sorts: list[SortChoice]  # the choices the sort control offers
     hidden_count: int  # matches on platforms the user can't use, left out by only_mine
     recent: list[ItemSummary]
 

@@ -35,7 +35,7 @@ function ItemRow({ item, onSelect, onAction }) {
   )
 }
 
-export default function ItemList({ result, filters, onSelect, onAction, onShowAll }) {
+export default function ItemList({ result, filters, onSelect, onAction, onShowAll, onSort }) {
   const searching = filters.q.trim() !== ''
   return (
     <div className="list">
@@ -55,9 +55,26 @@ export default function ItemList({ result, filters, onSelect, onAction, onShowAl
         </section>
       )}
 
-      <h2 className="section-label">
-        {searching ? `${result.items.length} result${result.items.length === 1 ? '' : 's'} for "${filters.q}"` : 'Browse the library'}
-      </h2>
+      <div className="list-head">
+        <h2 className="section-label">
+          {searching ? `${result.items.length} result${result.items.length === 1 ? '' : 's'} for "${filters.q}"` : 'Browse the library'}
+        </h2>
+        {/* The API lists the sort choices and does the ordering. */}
+        <div className="sort" role="group" aria-label="Sort by">
+          <span className="muted">Sort by</span>
+          {result.sorts.map((s) => (
+            <button
+              key={s.key}
+              type="button"
+              className={`sort-pill${result.sort === s.key ? ' sort-on' : ''}`}
+              aria-pressed={result.sort === s.key}
+              onClick={() => onSort(s.key)}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+      </div>
 
       {result.items.length === 0 && <p className="empty">Nothing matches yet. Try fewer words or clear a filter.</p>}
 

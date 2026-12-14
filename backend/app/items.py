@@ -1,9 +1,10 @@
 """Search, browse and the per-user view of an item. All of it is back end logic."""
 
+import math
 import re
 from datetime import date
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from adapters import ADAPTERS
@@ -19,6 +20,10 @@ DATA_LABELS = {
 RECHECK_DAYS = 90  # manual listings older than this need their owner to re-check them
 NEW_DAYS = 14
 STOP_WORDS = {"the", "and", "for", "with", "from", "into", "that", "this", "your", "our"}
+# Ranking. An item's rating counts as if it also had this many ratings at the
+# library average, so one 5-star rating cannot outrank fifty ratings of 4.6.
+PRIOR_RATINGS = 10
+SORT_LABELS = {"relevance": "Best match", "rating": "Top rated", "most_used": "Most used", "newest": "Newest"}
 
 
 def today() -> date:
@@ -104,7 +109,29 @@ def search_score(item: Item, query: str) -> int:
     return hits if hits >= (len(tokens) + 1) // 2 else 0
 
 
-def list_items(db: Session, user: User, q: str = "", type: str = "", platform: str = "", only_mine: bool = True) -> dict:
+def library_average_rating(db: Session) -> float:
+    """The average of every rating given to an approved item. 0 if there are none."""
+    total, count = db.execute(
+        select(func.sum(Item.rating_sum), func.sum(Item.rating_count)).where(Item.status == "approved")
+    ).one()
+    return total / count if count else 0.0
+
+
+def bayesian_rating(item: Item, average: float) -> float:
+    """The item's rating pulled toward the library average. The fewer ratings
+    it has, the closer it stays to the average; an unrated item sits on it."""
+    return (PRIOR_RATINGS * average + item.rating_sum) / (PRIOR_RATINGS + item.rating_count)
+
+
+def blended_score(item: Item, average: float) -> float:
+    """One number for the default order: the Bayesian rating (0 to 5) plus one
+    point for every tenfold increase in use. A starting point, not a settled formula."""
+    return bayesian_rating(item, average) + math.log10(1 + item.uses)
+
+
+def list_items(
+    db: Session, user: User, q: str = "", type: str = "", platform: str = "", only_mine: bool = True, sort: str = "relevance"
+) -> dict:
     query = select(Item).where(Item.status == "approved")
     if type:
         query = query.where(Item.type == type)
@@ -119,8 +146,16 @@ def list_items(db: Session, user: User, q: str = "", type: str = "", platform: s
     # an extra group still shows, with a Request Access button.
     visible = [(s, i) for s, i in matched if not only_mine or ADAPTERS[i.platform].has_access(user)]
 
-    # Simple order for now: best match, curator picks, most used.
-    visible.sort(key=lambda pair: (-pair[0], not pair[1].picked, -pair[1].uses))
+    # All ordering happens here. Every sort uses the blended score to break ties.
+    average = library_average_rating(db)
+    orders = {
+        # Best match first, then curator picks, then the blended score.
+        "relevance": lambda pair: (-pair[0], not pair[1].picked, -blended_score(pair[1], average)),
+        "rating": lambda pair: (-bayesian_rating(pair[1], average), -blended_score(pair[1], average)),
+        "most_used": lambda pair: (-pair[1].uses, -blended_score(pair[1], average)),
+        "newest": lambda pair: (-pair[1].created.toordinal(), -blended_score(pair[1], average)),
+    }
+    visible.sort(key=orders[sort])
 
     recent: list[Item] = []
     used = db.scalars(
@@ -138,6 +173,8 @@ def list_items(db: Session, user: User, q: str = "", type: str = "", platform: s
     requested = open_access_request_item_ids(db, user)
     return {
         "items": [summary(user, i, requested) for _, i in visible],
+        "sort": sort,
+        "sorts": [{"key": key, "label": label} for key, label in SORT_LABELS.items()],
         "hidden_count": len(matched) - len(visible),
         "recent": [summary(user, i, requested) for i in recent],
     }

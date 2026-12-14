@@ -27,6 +27,7 @@ from app.schemas import (
     RequestQueue,
     ResetResult,
     ReviewIn,
+    SortOrder,
     UseResult,
 )
 from app.seed import init_db, reset
@@ -133,13 +134,17 @@ def get_items(
     type: ItemType | None = None,
     platform: str | None = None,
     only_mine: bool = True,
+    sort: SortOrder = "relevance",
     user: User = Depends(current_user),
     db: Session = Depends(get_db),
 ) -> dict:
-    """Search and browse approved items. An empty q returns the browse list."""
+    """Search and browse approved items. An empty q returns the browse list.
+    sort chooses the order: relevance (default), rating, most_used or newest."""
     if platform and platform not in ADAPTERS:
         raise HTTPException(status_code=422, detail="Unknown platform")
-    return items.list_items(db, user, q=q, type=type or "", platform=platform or "", only_mine=only_mine)
+    return items.list_items(
+        db, user, q=q, type=type or "", platform=platform or "", only_mine=only_mine, sort=sort
+    )
 
 
 @app.get("/api/items/{item_id}", response_model=ItemDetail)

@@ -6,7 +6,7 @@ import ItemDetail from './components/ItemDetail.jsx'
 import ReviewQueue from './components/ReviewQueue.jsx'
 import PublishForm from './components/PublishForm.jsx'
 
-const START_FILTERS = { q: '', type: '', platform: '', onlyMine: true }
+const START_FILTERS = { q: '', type: '', platform: '', onlyMine: true, sort: 'relevance' }
 
 export default function App() {
   const [me, setMe] = useState(null)
@@ -189,6 +189,7 @@ export default function App() {
               onSelect={setSelectedId}
               onAction={runAction}
               onShowAll={() => setFilters({ ...filters, onlyMine: false })}
+              onSort={(sort) => setFilters({ ...filters, sort })}
             />
           )
         )}

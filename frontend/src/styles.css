@@ -267,3 +267,10 @@ dd { margin: 0; padding: 10px 0; border-top: 1px solid var(--line); }
 .opening-chips { margin-bottom: 22px; }
 .opening-lede { color: #c9ced4; max-width: 58ch; font-size: 17px; margin: 0 0 12px; }
 .opening-back { margin-top: 20px; text-decoration: none; display: inline-block; }
+
+/* ---------- Sort control ---------- */
+.list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; }
+.sort { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; }
+.sort-pill { background: none; border: 1px solid var(--line); border-radius: 20px; padding: 3px 12px; color: var(--text); }
+.sort-pill:hover { border-color: var(--accent); }
+.sort-on { background: var(--ink); color: #fff; border-color: var(--ink); }

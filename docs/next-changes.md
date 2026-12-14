@@ -54,6 +54,8 @@ If time is short, the order I would do them in is 4, 1, 5, then 2, then 3.
 
 ## 3. Sorting and ranking by ratings and use
 
+**Done on 13 December 2026, in its simplest form.** `GET /api/items` takes `sort` (`relevance`, `rating`, `most_used`, `newest`) and the list has a sort control. Ratings use a Bayesian average: each item counts as if it also had 10 ratings at the library average. The default order is best match, then curator picks, then a blended score (Bayesian rating plus one point per tenfold increase in use). Not built: the boost for new items and the penalty for cards that need a re-check. The weights are a starting point for the client to adjust.
+
 **Today.** The list is ordered by how well an item matches the search, then curator's picks, then number of uses. There is no sort control.
 
 **You decided on 12 December not to build this**, because the client said they were still working it out. It is listed here so it is ready if that changes.
@@ -72,6 +74,8 @@ If time is short, the order I would do them in is 4, 1, 5, then 2, then 3.
 **Tests.** One test per sort value, and one showing an item with a single 5-star rating ranks below a well-reviewed item.
 
 ## 4. In-app page when opening a demo agent
+
+**Done on 13 December 2026.** Made-up items open `/?opening=<id>`, a page inside the library.
 
 **Today.** Clicking "Open" on a made-up agent opens `example.com`, a public placeholder page with text in several languages. It looks broken in a demo.
 
