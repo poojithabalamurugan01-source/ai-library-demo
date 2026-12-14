@@ -256,3 +256,14 @@ dd { margin: 0; padding: 10px 0; border-top: 1px solid var(--line); }
 .tag-status-submitted { background: #e1f1ff; color: #084b80; }
 .tag-status-sent_back { background: #ffe9d1; color: #7a3d00; }
 .link-dark { color: #7cc4ff; font-weight: 400; }
+
+/* ---------- Page a made-up demo item opens ---------- */
+.opening {
+  min-height: 100vh; background: var(--ink); color: #fff; padding: 28px 44px 60px;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.opening .kicker { margin-top: 18vh; }
+.opening h1 { font-size: clamp(30px, 4vw, 52px); font-weight: 300; line-height: 1.15; margin: 4px 0 18px; max-width: 22ch; }
+.opening-chips { margin-bottom: 22px; }
+.opening-lede { color: #c9ced4; max-width: 58ch; font-size: 17px; margin: 0 0 12px; }
+.opening-back { margin-top: 20px; text-decoration: none; display: inline-block; }

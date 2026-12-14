@@ -17,13 +17,14 @@ def events(db):
 def test_opening_an_agent_returns_its_platform_link():
     response = client.post("/api/items/i1/open")
     assert response.status_code == 200
-    assert response.json() == {"kind": "open", "url": "https://example.com/copilot/agents/i1", "text": None}
+    assert response.json() == {"kind": "open", "url": "/?opening=i1", "text": None}
 
 
-def test_each_platform_builds_its_own_link():
-    assert client.post("/api/items/i3/open").json()["url"] == "https://example.com/claude/skills/i3"
+def test_a_made_up_item_opens_the_in_app_page_on_every_platform():
+    # The demo items do not exist on any platform, so the link stays inside the library.
+    assert client.post("/api/items/i3/open").json()["url"] == "/?opening=i3"  # Claude
     chatgpt = client.post("/api/items/i11/open", headers=CURATOR).json()
-    assert chatgpt["url"] == "https://example.com/chatgpt/agents/i11"
+    assert chatgpt["url"] == "/?opening=i11"
 
 
 def test_using_a_prompt_returns_the_text_to_copy():

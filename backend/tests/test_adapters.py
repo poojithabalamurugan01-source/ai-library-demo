@@ -14,7 +14,8 @@ def test_every_adapter_does_the_four_jobs():
     item = SimpleNamespace(id="x1", type="agent", open_url=None, platform_details={})
     for key, adapter in ADAPTERS.items():
         assert adapter.has_access(user) is (key == "claude")
-        assert adapter.open_link(item) == f"https://example.com/{key}/agents/x1"
+        # No link of its own: it opens the library's own "would open here" page.
+        assert adapter.open_link(item) == "/?opening=x1"
         # Manual mode: no API access yet, so nothing comes from the platform.
         assert adapter.list_items() == []
         assert adapter.fetch_item("x1") is None

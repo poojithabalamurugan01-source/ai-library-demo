@@ -6,5 +6,6 @@ class CopilotAdapter(PlatformAdapter):
     label = "M365 Copilot"
     short_label = "Copilot"
     access_group = "SG-AI-Copilot-Users"
-    # Made-up address for the demo. The real one is set when the platform is connected.
-    link_template = "https://example.com/copilot/{type}s/{id}"
+    # The demo items are made up, so this opens a page inside the library that says
+    # where the item would open. The real address is set when the platform is connected.
+    link_template = "/?opening={id}"
