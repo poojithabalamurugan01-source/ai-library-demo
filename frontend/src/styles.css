@@ -274,3 +274,6 @@ dd { margin: 0; padding: 10px 0; border-top: 1px solid var(--line); }
 .sort-pill { background: none; border: 1px solid var(--line); border-radius: 20px; padding: 3px 12px; color: var(--text); }
 .sort-pill:hover { border-color: var(--accent); }
 .sort-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* Why an access request was sent back, shown to the person who asked. */
+.sent-back { display: flex; flex-direction: column; gap: 4px; margin: -8px 0 16px; padding: 12px; border-left: 3px solid var(--warn); background: #fbf7f0; }

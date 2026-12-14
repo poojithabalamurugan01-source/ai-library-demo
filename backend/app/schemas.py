@@ -82,6 +82,11 @@ class MyReview(BaseModel):
     comment: str
 
 
+class SentBack(BaseModel):
+    note: str
+    decided_by: str
+
+
 class ItemDetail(ItemSummary):
     status: str
     owner: str
@@ -96,6 +101,7 @@ class ItemDetail(ItemSummary):
     assets: list[Asset]
     comments: list[Comment]
     my_review: MyReview | None
+    sent_back: SentBack | None  # the caller's last access request, if it was sent back
 
 
 class ReviewIn(BaseModel):

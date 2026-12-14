@@ -95,3 +95,25 @@ def test_unknown_request_or_decision_is_rejected():
     assert decide("nope", "approve").status_code == 422  # request ids are numbers
     assert decide("1", "maybe").status_code == 422
     assert client.post("/api/requests/1/decision", json={}, headers=CURATOR).status_code == 422
+
+
+def test_the_requester_sees_why_an_access_request_was_sent_back():
+    jira = next(i for i in client.get("/api/items").json()["items"] if i["name"] == "Jira Story Assistant")
+    assert client.get(f"/api/items/{jira['id']}").json()["sent_back"] is None
+
+    client.post(f"/api/items/{jira['id']}/access-requests")
+    queue = client.get("/api/requests", headers=CURATOR).json()
+    mine = next(r for r in queue["waiting"] if r["requested_by"] == "Maya Lindqvist")
+    assert decide(mine["id"], "send_back", "Please specify your Jira project").status_code == 200
+
+    detail = client.get(f"/api/items/{jira['id']}").json()
+    assert detail["action"]["kind"] == "request"  # she can ask again
+    assert detail["sent_back"] == {"note": "Please specify your Jira project", "decided_by": "Tomas Reyes"}
+    # Nobody else sees her note.
+    assert client.get(f"/api/items/{jira['id']}", headers=OWNER).json()["sent_back"] is None
+
+    # Asking again clears it: the new request is the latest one.
+    client.post(f"/api/items/{jira['id']}/access-requests")
+    again = client.get(f"/api/items/{jira['id']}").json()
+    assert again["action"]["kind"] == "pending"
+    assert again["sent_back"] is None

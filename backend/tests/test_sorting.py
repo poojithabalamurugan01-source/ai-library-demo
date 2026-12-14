@@ -67,10 +67,15 @@ def test_sort_by_most_used():
 def test_sort_by_rating_uses_the_bayesian_rating(db):
     average = items.library_average_rating(db)
     approved = db.scalars(select(Item).where(Item.status == "approved")).all()
-    expected = sorted(approved, key=lambda i: -items.bayesian_rating(i, average))
+    expected = sorted(approved, key=lambda i: (i.rating_count == 0, -items.bayesian_rating(i, average)))
     assert names(listed(sort="rating")) == [i.name for i in expected]
-    # The one unrated item is ranked at the library average, not at the bottom.
-    assert names(listed(sort="rating"))[-1] != "Sprint Retro Summarizer"
+
+
+def test_top_rated_puts_unrated_items_last():
+    body = listed(sort="rating")
+    counts = [i["rating_count"] for i in body["items"]]
+    assert names(body)[-1] == "Sprint Retro Summarizer"
+    assert 0 not in counts[:-1]
 
 
 def test_sort_by_newest(db):

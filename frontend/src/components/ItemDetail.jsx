@@ -153,6 +153,15 @@ export default function ItemDetail({ id, version, onBack, onAction, onChanged, n
                   : 'Request access, or copy the building blocks to use on another AI tool.'}
             </span>
           </div>
+          {item.sent_back && (
+            <div className="sent-back" role="note">
+              <strong>Your last request was sent back</strong>
+              <span>"{item.sent_back.note}"</span>
+              <span className="muted small">
+                {item.sent_back.decided_by && `Reviewed by ${item.sent_back.decided_by}. `}You can request access again.
+              </span>
+            </div>
+          )}
           <dl>
             <dt>Tool</dt>
             <dd>

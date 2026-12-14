@@ -45,6 +45,20 @@ def open_access_request_item_ids(db: Session, user: User) -> set[str]:
     )
 
 
+def sent_back_note(db: Session, user: User, item: Item) -> dict | None:
+    """Why this user's latest access request for the item was sent back, so
+    they know what to change before asking again. None in every other case."""
+    latest = db.scalars(
+        select(Request)
+        .where(Request.kind == "access", Request.user_id == user.id, Request.item_id == item.id)
+        .order_by(Request.id.desc())
+        .limit(1)
+    ).first()
+    if latest is None or latest.status != "sent_back" or ADAPTERS[item.platform].has_access(user, item):
+        return None
+    return {"note": latest.note, "decided_by": latest.decider.name if latest.decider else ""}
+
+
 def action_for(user: User, item: Item, requested: set[str]) -> dict:
     """What the main button does for this user: open, copy, request or pending."""
     adapter = ADAPTERS[item.platform]
@@ -151,7 +165,13 @@ def list_items(
     orders = {
         # Best match first, then curator picks, then the blended score.
         "relevance": lambda pair: (-pair[0], not pair[1].picked, -blended_score(pair[1], average)),
-        "rating": lambda pair: (-bayesian_rating(pair[1], average), -blended_score(pair[1], average)),
+        # Rated items first, by Bayesian rating. Unrated items go last: under
+        # "Top rated", an item nobody has rated in the middle reads as a mistake.
+        "rating": lambda pair: (
+            pair[1].rating_count == 0,
+            -bayesian_rating(pair[1], average),
+            -blended_score(pair[1], average),
+        ),
         "most_used": lambda pair: (-pair[1].uses, -blended_score(pair[1], average)),
         "newest": lambda pair: (-pair[1].created.toordinal(), -blended_score(pair[1], average)),
     }
@@ -210,6 +230,7 @@ def detail(db: Session, user: User, item: Item) -> dict:
         "assets": [{"kind": a.kind, "content": a.content} for a in item.assets],
         "comments": [{"name": r.user.name, "stars": r.stars, "comment": r.comment} for r in newest_first if r.comment],
         "my_review": {"stars": mine.stars, "comment": mine.comment} if mine else None,
+        "sent_back": sent_back_note(db, user, item),
     }
 
 
