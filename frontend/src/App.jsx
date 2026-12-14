@@ -72,12 +72,28 @@ export default function App() {
         await api.requestAccess(item.id)
         notify('Access requested. A curator will review it.')
       } else {
-        const outcome = await api.openItem(item.id)
+        // The new tab is opened during the click itself: some browsers block
+        // a tab that is opened only after waiting for the API to answer.
+        const tab = item.action.kind === 'open' ? window.open('', '_blank') : null
+        let outcome
+        try {
+          outcome = await api.openItem(item.id)
+        } catch (e) {
+          tab?.close()
+          throw e
+        }
         if (outcome.kind === 'copy') {
           await navigator.clipboard?.writeText(outcome.text).catch(() => {})
           notify('Prompt copied. Paste it into your AI tool.')
         } else {
-          window.open(outcome.url, '_blank', 'noopener')
+          const url = new URL(outcome.url, window.location.href).href
+          if (tab) {
+            tab.opener = null
+            tab.location.replace(url)
+          } else {
+            // The browser refused a new tab, so open it in this one.
+            window.location.assign(url)
+          }
           notify(`Opening ${item.name} in ${item.platform_label}`)
         }
       }
