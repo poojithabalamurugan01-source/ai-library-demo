@@ -8,6 +8,10 @@ import PublishForm from './components/PublishForm.jsx'
 
 const START_FILTERS = { q: '', type: '', platform: '', onlyMine: true, sort: 'relevance' }
 
+// Starting up: how many times to ask who the user is, and how long to wait between tries.
+const START_ATTEMPTS = 8
+const START_RETRY_MS = 8000
+
 export default function App() {
   const [me, setMe] = useState(null)
   const [demoUsers, setDemoUsers] = useState([])
@@ -19,6 +23,7 @@ export default function App() {
   const [version, setVersion] = useState(0)
   const [toast, setToast] = useState('')
   const [startError, setStartError] = useState('')
+  const [waking, setWaking] = useState(false)
 
   const refresh = useCallback(() => setVersion((v) => v + 1), [])
 
@@ -28,8 +33,35 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    api.getMe().then(setMe).catch((e) => setStartError(e.message))
+    // The cloud database sleeps when idle, and the first request after that
+    // fails while it wakes. So keep trying for about a minute before giving up.
+    let live = true
+    async function start() {
+      for (let attempt = 1; live; attempt++) {
+        try {
+          const user = await api.getMe()
+          if (live) {
+            setMe(user)
+            setWaking(false)
+          }
+          return
+        } catch (e) {
+          if (!live) return
+          if (attempt === START_ATTEMPTS) {
+            setWaking(false)
+            setStartError(e.message)
+            return
+          }
+          setWaking(true)
+          await new Promise((resolve) => setTimeout(resolve, START_RETRY_MS))
+        }
+      }
+    }
+    start()
     api.listDemoUsers().then(setDemoUsers)
+    return () => {
+      live = false
+    }
   }, [])
 
   useEffect(() => {
@@ -106,7 +138,14 @@ export default function App() {
   if (startError) {
     return (
       <p className="start-error" role="alert">
-        The library can't reach its back end ({startError}). Start the FastAPI server on port 8000 and reload.
+        The library could not start ({startError}). Please wait a minute and reload the page.
+      </p>
+    )
+  }
+  if (waking) {
+    return (
+      <p className="start-error" role="status">
+        The library is waking up. This can take up to a minute after it has been idle.
       </p>
     )
   }
